@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monocular Vision-Based Flood Depth Assessment for Autonomous Aerial Search and Rescue</title>
+  <meta name="description" content="A unified segmentation and monocular depth estimation framework that turns a single drone RGB image into a segmented 3D flood map with per-class relative heights, target counts and per-instance 3D locations. No LiDAR needed.">
+  <meta name="keywords" content="UAV, Monocular Depth Estimation, Flood Segmentation, Segmented 3D Reconstruction, Search and Rescue, RF-DETR, YOLO, Depth Anything 3">
+
+  <!-- Open Graph (link preview on social media) -->
+  <meta property="og:title" content="Monocular Vision-Based Flood Depth Assessment for Autonomous Aerial SAR">
+  <meta property="og:description" content="Segmented 3D flood maps from a single drone image. No LiDAR needed.">
+  <meta property="og:image" content="static/images/fig2_pipeline.jpg">
+  <meta property="og:type" content="website">
+
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+</head>
+<body>
+
+<!-- ===================== HERO / TITLE ===================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-2 publication-title">
+        Monocular Vision-Based Flood Depth Assessment for Autonomous Aerial Search and Rescue
+      </h1>
+      <h2 class="subtitle is-4 publication-subtitle">
+        A Unified Segmentation and Depth Estimation Framework
+      </h2>
+
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><a href="mailto:zarin.anjum.madhiha@g.bracu.ac.bd">Zarin Anjum Madhiha</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="mailto:antar_mazumder@mines.edu">Antar Mazumder</a><sup>2</sup>,</span>
+        <span class="author-block"><a href="mailto:amirul.islam@bracu.ac.bd">Amirul Islam</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="mailto:ashraful.alam@bracu.ac.bd">Md. Ashraful Alam</a><sup>3</sup></span>
+      </div>
+
+      <div class="is-size-6 publication-affiliations">
+        <span class="author-block"><sup>1</sup>Dept. of EEE, Brac University, Dhaka, Bangladesh</span>
+        <span class="author-block"><sup>2</sup>Dept. of Mechanical Engineering, Colorado School of Mines, USA</span>
+        <span class="author-block"><sup>3</sup>Dept. of CSE, Brac University, Dhaka, Bangladesh</span>
+      </div>
+
+      <div class="publication-links">
+        <a class="button is-dark is-rounded" href="static/pdf/paper.pdf" target="_blank">
+          <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+        </a>
+        <!-- TODO: replace href with your arXiv abs link once the paper is on arXiv -->
+        <a class="button is-dark is-rounded" href="#" title="Coming soon">
+          <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+        </a>
+        <a class="button is-dark is-rounded" href="https://github.com/ZarinMADHIHA/Vision-based-Flood-Assessment-for-SAR" target="_blank">
+          <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+        </a>
+        <a class="button is-dark is-rounded" href="#bibtex">
+          <span class="icon"><i class="fas fa-quote-right"></i></span><span>BibTeX</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEASER ===================== -->
+<section class="section pt-0">
+  <div class="container is-max-desktop">
+    <figure class="figure">
+      <img src="static/images/fig7_scene.jpg" alt="Single RGB input image and its segmented 3D reconstruction">
+      <figcaption>
+        <b>From one drone image to a segmented 3D scene.</b> Left: a single RGB input. Right: the semantically labeled
+        3D reconstruction (<span class="c-flood">flood</span>, <span class="c-house">house</span>,
+        <span class="c-human">human</span>, <span class="c-vehicle">vehicle</span>). From this one frame the pipeline
+        counts 22 humans, 8 houses and 4 vehicles and localizes each of them in 3D.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== ABSTRACT ===================== -->
+<section class="section alt-bg">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Abstract</h2>
+    <div class="content has-text-justified">
+      <p>
+        Autonomous aerial vehicles, such as drones, show great promise for search-and-rescue missions in flooded or
+        waterlogged regions. However, they face a significant challenge in maintaining a healthy balance between drone
+        payload and flight time. Advanced depth sensors, such as LiDARs and RGB-D cameras, can provide depth information
+        about subjects of interest relative to flood levels, which can be crucial for autonomous rescue planning,
+        prioritizing victims, and reconstructing the affected zone for planning simulations. Carrying these heavy sensors,
+        however, drains batteries faster, reducing flight time and covering fewer areas in search and rescue operations.
+        Moreover, the amount of data such sensors produce is computationally expensive to process, which makes 3D object
+        detection impractical in the time-critical scenarios that are common in flood-affected zones. In contrast,
+        approaches that rely only on lightweight 2D cameras with onboard real-time detection algorithms consume less power
+        and sustain longer flight times, but the absence of depth information hampers autonomous path planning, since the
+        system cannot distinguish the relative heights of subjects of interest in order to prioritize rescue.
+      </p>
+      <p>
+        In this paper, we address these gaps with a joint segmentation and 3D-mapping framework based on monocular depth
+        estimation, which requires only the drone's image feed to recover the relative depth of victims and artifacts in
+        flood-affected regions. Our pipeline, in parallel, segments four classes in 3D, such as flood, human, vehicle, and
+        house, and computes per-class relative height statistics to support autonomous path planning in 3D space for
+        search-and-rescue missions. For precise offline 3D maps, we use RF-DETR-Seg-Medium, which achieves the highest
+        mask mAP@50–95 of <b>67.2%</b> (<b>51.3%</b> on the human class), while YOLO11l-seg enables real-time onboard
+        inference (<b>156 FPS</b>) for autonomous search-and-rescue decision-making.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MOTIVATION ===================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Motivation</h2>
+    <figure class="figure">
+      <img src="static/images/fig1_tradeoff.jpg" alt="Payload versus performance trade-off in SAR drone configurations">
+      <figcaption>
+        <b>The payload–performance trade-off.</b> Heavy-sensor drones (LiDAR, RGB-D) get 3D context but fly shorter.
+        Light-sensor drones with a 2D camera fly longer but cannot tell which victims or rooftops are more exposed.
+        We recover 3D context from the 2D camera alone.
+      </figcaption>
+    </figure>
+    <div class="columns is-centered mt-4">
+      <div class="column">
+        <div class="box highlight-box">
+          <p class="heading">Contributions</p>
+          <ul>
+            <li>A monocular-depth-based, <b>simultaneously segmented 3D reconstruction</b> pipeline that builds a 3D
+              scene from a single aerial image and segments flood, humans, houses and vehicles in it.</li>
+            <li>A benchmark of segmented 3D mapping that runs <b>in real time</b> with moderate precision and
+              <b>offline</b> with high precision.</li>
+            <li>A thorough comparison of <b>five state-of-the-art segmentation models</b> on flood-affected scenes.</li>
+            <li><b>Per-scene instance counts</b> and <b>per-instance 3D locations</b> for the three safety-critical
+              classes: human, house and vehicle.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== METHOD ===================== -->
+<section class="section alt-bg">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <figure class="figure">
+      <img src="static/images/fig2_pipeline.jpg" alt="Pipeline overview">
+      <figcaption>
+        <b>Pipeline overview.</b> A single RGB image goes through two parallel branches: <b>Depth Anything 3</b>
+        predicts a relative depth map, camera intrinsics, a confidence map and a sky mask, while a fine-tuned
+        <b>RF-DETR-Seg / YOLO</b> model segments flood, human, house and vehicle. The branches are fused by
+        confidence-filtered back-projection into a labeled 3D point cloud, from which we get target counts,
+        per-instance 3D locations, per-class relative heights and a Poisson-reconstructed <code>.glb</code> mesh.
+      </figcaption>
+    </figure>
+
+    <div class="container is-max-desktop">
+      <div class="columns is-multiline mt-4">
+        <div class="column is-half">
+          <div class="box step-box">
+            <p class="step-num">1</p>
+            <p><b>Monocular depth.</b> DA3 is used off the shelf to predict relative depth <i>D</i>, intrinsics
+              <i>K</i>, confidence <i>C</i> and sky mask <i>S</i>. No calibration is needed.</p>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="box step-box">
+            <p class="step-num">2</p>
+            <p><b>Instance segmentation.</b> Five models (YOLOv8l, YOLOv9e, YOLO11l, YOLO26l, RF-DETR-Seg-M)
+              fine-tuned on a unified 5,021-image flood dataset built from six sources.</p>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="box step-box">
+            <p class="step-num">3</p>
+            <p><b>Counting and 3D localization.</b> Humans, houses and vehicles are counted before reconstruction, then
+              each instance gets a 3D centroid, extent and camera distance for triage.</p>
+          </div>
+        </div>
+        <div class="column is-half">
+          <div class="box step-box">
+            <p class="step-num">4</p>
+            <p><b>Relative heights and mesh.</b> A robust ground/water reference gives per-class relative heights;
+              Poisson reconstruction exports a labeled <code>.glb</code> scene for the browser.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESULTS: SEGMENTATION ===================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Segmentation Results</h2>
+    <p class="has-text-centered mb-4">
+      All models fine-tuned for 100 epochs at 432×432 and evaluated on the 721-image held-out test split.
+      H / V / Ho / F are per-class mask mAP@50-95 for Human / Vehicle / House / Flood.
+    </p>
+    <div class="table-container">
+      <table class="table is-fullwidth is-hoverable is-narrow results-table">
+        <thead>
+          <tr>
+            <th>Model</th><th>mAP@50</th><th>mAP@50-95</th><th>F1</th>
+            <th>H</th><th>V</th><th>Ho</th><th>F</th><th>Params (M)</th><th>Latency (ms)</th><th>FPS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>YOLOv8l-seg</td><td>86.7</td><td>53.9</td><td>92.1</td><td>25.3</td><td>57.2</td><td>58.1</td><td><b>79.3</b></td><td>45.9</td><td>35.2</td><td>28</td></tr>
+          <tr><td>YOLOv9e-seg</td><td>86.1</td><td>52.6</td><td>91.5</td><td>23.9</td><td>56.0</td><td>57.0</td><td>78.0</td><td>59.7</td><td>32.6</td><td>31</td></tr>
+          <tr><td>YOLO26l-seg</td><td>84.1</td><td>52.1</td><td>90.6</td><td>21.5</td><td>56.0</td><td>57.1</td><td>78.8</td><td>27.9</td><td>34.7</td><td>29</td></tr>
+          <tr class="row-fast"><td>YOLO11l-seg</td><td>84.6</td><td>52.1</td><td>83.8</td><td>21.1</td><td>56.4</td><td>57.3</td><td>79.0</td><td><b>27.6</b></td><td><b>6.4</b></td><td><b>156</b></td></tr>
+          <tr class="row-best"><td>RF-DETR-Seg-M</td><td><b>94.6</b></td><td><b>67.2</b></td><td><b>94.2</b></td><td><b>51.3</b></td><td><b>73.5</b></td><td><b>73.8</b></td><td>78.6</td><td>35.7</td><td>121.4</td><td>8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="columns is-centered mt-5">
+      <div class="column">
+        <figure class="figure">
+          <img src="static/images/fig3_map.png" alt="Overall mask mAP bar charts">
+          <figcaption>Overall mask mAP@50 (left) and mAP@50-95 (right). RF-DETR-Seg-Medium leads on both; the four YOLO
+            variants are within 2.6 pp of each other.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="columns is-vcentered">
+      <div class="column is-5">
+        <figure class="figure">
+          <img src="static/images/fig4_radar.jpg" alt="Radar chart over nine accuracy axes">
+          <figcaption>Nine-axis accuracy radar. RF-DETR encloses the YOLO cluster on every axis except flood, with the
+            widest margin on humans (51.3% vs 21–25%).</figcaption>
+        </figure>
+      </div>
+      <div class="column is-7">
+        <figure class="figure">
+          <img src="static/images/fig5_speed.png" alt="Speed accuracy trade-off">
+          <figcaption>Speed–accuracy and parameter trade-offs. YOLO11l-seg runs at 156 FPS for onboard use;
+            RF-DETR-Seg-Medium gives the best masks for offline maps.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESULTS: 3D ===================== -->
+<section class="section alt-bg">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Segmented 3D Reconstruction</h2>
+    <figure class="figure">
+      <img src="static/images/fig6_qualitative.jpg" alt="Qualitative 3D reconstruction results across six scenes">
+      <figcaption>
+        (a) RGB input, (b) predicted relative depth, (c) segmented 3D reconstruction, and (d) novel-view synthesis.
+        Flooded surfaces sit near zero relative height while rooftops, vehicles and people stand out, and the geometry
+        stays consistent when the scene is rotated.
+      </figcaption>
+    </figure>
+
+    <div class="columns mt-5">
+      <div class="column is-4">
+        <h3 class="title is-5">Target counts (scene above)</h3>
+        <table class="table is-fullwidth is-narrow results-table">
+          <thead><tr><th>Class</th><th>Count</th></tr></thead>
+          <tbody>
+            <tr><td><span class="c-house">House</span></td><td>8</td></tr>
+            <tr><td><span class="c-human">Human</span></td><td>22</td></tr>
+            <tr><td><span class="c-vehicle">Vehicle</span></td><td>4</td></tr>
+            <tr><td><b>Total</b></td><td><b>34</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="column is-8">
+        <h3 class="title is-5">Per-instance 3D localization (excerpt)</h3>
+        <div class="table-container">
+          <table class="table is-fullwidth is-narrow results-table small">
+            <thead><tr><th>Instance</th><th>Conf.</th><th>Centroid (x, y, z)</th><th>Pts</th></tr></thead>
+            <tbody>
+              <tr><td>human_1</td><td>0.93</td><td>(−0.48, 0.64, 1.37)</td><td>6,561</td></tr>
+              <tr><td>human_4</td><td>0.87</td><td>(0.55, 0.64, 2.93)</td><td>3,976</td></tr>
+              <tr><td>vehicle_1</td><td>0.81</td><td>(−0.04, 1.04, 1.99)</td><td>2,388</td></tr>
+              <tr><td>house_1</td><td>0.77</td><td>(−7.76, −2.45, 24.45)</td><td>187</td></tr>
+              <tr><td>house_5</td><td>0.66</td><td>(8.67, −1.77, 18.32)</td><td>512</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="is-size-7">Coordinates are in relative depth units, so they are used to rank targets (for example, the
+          nearest victim first), not as absolute distances.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPLOYMENT ===================== -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Two Deployment Modes, One Pipeline</h2>
+    <div class="columns">
+      <div class="column">
+        <div class="box mode-box">
+          <p class="heading">Real-time onboard</p>
+          <p class="title is-4">YOLO11l-seg</p>
+          <p>156 FPS · 6.4 ms · 27.6M params<br>52.1% mask mAP@50-95</p>
+          <p class="is-size-7 mt-2">Fits memory-constrained edge hardware on the UAV for live counting and triage.</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="box mode-box">
+          <p class="heading">Offline precision</p>
+          <p class="title is-4">RF-DETR-Seg-Medium</p>
+          <p>8 FPS · 121.4 ms · 35.7M params<br>67.2% mask mAP@50-95</p>
+          <p class="is-size-7 mt-2">Best masks for post-mission 3D maps and path-planning simulation.</p>
+        </div>
+      </div>
+    </div>
+    <p class="has-text-centered">Switching between the two only means swapping the segmentation model; depth,
+      back-projection, counting, localization and mesh export stay the same.</p>
+  </div>
+</section>
+
+<!-- ===================== BIBTEX ===================== -->
+<section class="section alt-bg" id="bibtex">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <div class="bibtex-wrap">
+      <button class="button is-small copy-btn" onclick="copyBib()"><span class="icon"><i class="far fa-copy"></i></span><span id="copy-label">Copy</span></button>
+<pre id="bibtex-code"><code>@article{madhiha2026monocular,
+  title   = {Monocular Vision-Based Flood Depth Assessment for Autonomous Aerial
+             Search and Rescue: A Unified Segmentation and Depth Estimation Framework},
+  author  = {Madhiha, Zarin Anjum and Mazumder, Antar and Islam, Amirul and Alam, Md. Ashraful},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop has-text-centered">
+    <p>
+      This page is licensed under a
+      <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0 License</a>.
+      Layout inspired by common academic project page templates.
+    </p>
+  </div>
+</footer>
+
+<script>
+function copyBib() {
+  const text = document.getElementById('bibtex-code').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const l = document.getElementById('copy-label');
+    l.textContent = 'Copied!';
+    setTimeout(() => l.textContent = 'Copy', 1500);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+  color: #2b2b2b;
+}
+
+.publication-title,
+.title {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-title {
+  line-height: 1.25;
+  margin-bottom: 0.6rem !important;
+}
+
+.publication-subtitle {
+  color: #4a5568;
+  margin-bottom: 1.4rem !important;
+}
+
+.publication-authors a {
+  color: #1d6fd1 !important;
+}
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+  margin: 0 0.35rem;
+}
+
+.publication-affiliations {
+  color: #555;
+  margin-top: 0.4rem;
+}
+
+.publication-links {
+  margin-top: 1.4rem;
+}
+.publication-links .button {
+  margin: 0.25rem;
+}
+
+.hero-body {
+  padding-bottom: 2rem;
+}
+
+.alt-bg {
+  background: #f6f8fb;
+}
+
+.figure {
+  margin: 0;
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+.figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: #4a4a4a;
+  text-align: justify;
+}
+
+.highlight-box ul {
+  margin-left: 1.2rem;
+  list-style: disc;
+}
+.highlight-box li {
+  margin-bottom: 0.5rem;
+}
+
+.step-box {
+  height: 100%;
+  position: relative;
+  padding-left: 3.6rem;
+}
+.step-num {
+  position: absolute;
+  left: 1rem;
+  top: 1.1rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: #1d6fd1;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.9rem;
+}
+
+.results-table th,
+.results-table td {
+  text-align: center !important;
+  vertical-align: middle;
+}
+.results-table td:first-child,
+.results-table th:first-child {
+  text-align: left !important;
+}
+.results-table.small {
+  font-size: 0.9rem;
+}
+.row-best {
+  background: #eaf2ff;
+}
+.row-fast {
+  background: #effaf1;
+}
+
+.mode-box {
+  text-align: center;
+  height: 100%;
+}
+
+.c-flood   { color: #2f6fe0; font-weight: 600; }
+.c-house   { color: #c9a400; font-weight: 600; }
+.c-human   { color: #d93838; font-weight: 600; }
+.c-vehicle { color: #e8821c; font-weight: 600; }
+
+.bibtex-wrap {
+  position: relative;
+}
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+#bibtex-code {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  padding-top: 2.4rem;
+}
+
+.footer {
+  padding: 2rem 1.5rem;
+  font-size: 0.9rem;
+}
