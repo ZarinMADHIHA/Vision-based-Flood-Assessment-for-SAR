@@ -1,0 +1,31 @@
+# MV-SAR — Depth Anything V3 pipeline dependencies (rfdetr env, second pass)
+#
+# depth-anything-3's own PyPI metadata requires numpy<2 and unconditionally
+# pulls xformers/e3nn/pre-commit/pillow-heif/gsplat — none of which app.py's
+# run_pipeline actually imports, and numpy<2 conflicts with the numpy>=2
+# already installed for open3d/ultralytics from requirements.txt. Installing
+# normally makes pip's resolver backtrack for a very long time (or fail).
+#
+# Install with --no-deps after requirements.txt, so pip takes these exact
+# versions as-is instead of trying to resolve depth-anything-3's full tree:
+#
+#   pip install --no-deps -r requirements-depth.txt
+#
+# This is the minimal set actually exercised by
+# `from depth_anything_3.api import DepthAnything3` and app.py's
+# run_pipeline (verified 2026-07-04). gsplat (3D Gaussian splatting export)
+# is intentionally omitted — it's an optional soft dependency that only
+# prints a warning if missing.
+
+depth-anything-3==0.1.1
+omegaconf==2.3.1
+antlr4-python3-runtime==4.9.3
+moviepy==1.0.3
+decorator<5
+proglog
+imageio_ffmpeg
+imageio
+einops
+plyfile
+pycolmap
+evo

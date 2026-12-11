@@ -1,0 +1,58 @@
+# Secrets — never commit
+.env
+
+# Datasets (large binary files)
+raw_datasets/
+dataset/
+
+# Base pretrained weights (downloaded from Ultralytics — not ours)
+yolo11m-seg.pt
+yolo26n.pt
+*.onnx
+*.pth
+
+# Checkpoints — ignore everything except the two best weights
+checkpoints/**
+!checkpoints/yolo11m_seg_v3/
+!checkpoints/yolo11m_seg_v3/weights/
+!checkpoints/yolo11m_seg_v3/weights/best.pt
+!checkpoints/rfdetr_v3/
+!checkpoints/rfdetr_v3/log.txt
+!checkpoints/rfdetr_v3/metrics_plot.png
+!checkpoints/rfdetr_v3/results.json
+!checkpoints/rfdetr_v3/results_mask.json
+# checkpoint_best_total.pth (136 MB) exceeds GitHub's 100 MB limit —
+# distributed via GitHub Releases instead (see README).
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Outputs
+output/
+runs/
+*.ply
+*.glb
+*.npy
+*_sam3.jpg
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Base pretrained weights downloaded by rfdetr (not ours, 137 MB > GitHub limit)
+rf-detr-seg-medium.pt
+
+# Local Claude Code settings (machine-specific)
+.claude/
