@@ -53,6 +53,9 @@
         <a class="button is-dark is-rounded" href="https://github.com/ZarinMADHIHA/Vision-based-Flood-Assessment-for-SAR" target="_blank">
           <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
         </a>
+        <a class="button is-dark is-rounded" href="#dataset">
+          <span class="icon"><i class="fas fa-database"></i></span><span>Dataset</span>
+        </a>
         <a class="button is-dark is-rounded" href="#bibtex">
           <span class="icon"><i class="fas fa-quote-right"></i></span><span>BibTeX</span>
         </a>
@@ -143,6 +146,33 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===================== DATASET ===================== -->
+<section class="section" id="dataset">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Dataset</h2>
+    <p class="has-text-centered mb-4">
+      No single public dataset covers all four classes, so we merged six Roboflow datasets into one unified
+      flood-disaster corpus of <b>5,021 images</b> with instance-level polygon masks (COCO format), resized to 432×432.
+    </p>
+    <div class="table-container">
+      <table class="table is-fullwidth is-hoverable is-narrow results-table">
+        <thead><tr><th>Source</th><th>Classes</th><th>Train</th><th>Val</th><th>Test</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://universe.roboflow.com/zibot/vehicle-segmentation-7picx" target="_blank">vehicle-segmentation Dataset <i class="fas fa-external-link-alt is-size-7"></i></a></td><td>Vehicle</td><td>645</td><td>79</td><td>63</td><td>787</td></tr>
+          <tr><td><a href="https://universe.roboflow.com/spicer-gitoc/person-ayyjk" target="_blank">Person Dataset <i class="fas fa-external-link-alt is-size-7"></i></a></td><td>Human</td><td>147</td><td>78</td><td>82</td><td>307</td></tr>
+          <tr><td><a href="https://universe.roboflow.com/icrl-lab/human-segmentation-from-crowd" target="_blank">Human Segmentation from Crowd Dataset <i class="fas fa-external-link-alt is-size-7"></i></a></td><td>Human</td><td>338</td><td>49</td><td>96</td><td>483</td></tr>
+          <tr><td><a href="https://universe.roboflow.com/abcxyz-j0s0m/flood-detection-zcluw" target="_blank">Flood Detection Dataset <i class="fas fa-external-link-alt is-size-7"></i></a></td><td>Flood, Human, Vehicle, House</td><td>946</td><td>112</td><td>115</td><td>1,173</td></tr>
+          <tr><td><a href="https://universe.roboflow.com/cib-ai/flood-4qmlk" target="_blank">Flood Dataset (CIB AI) <i class="fas fa-external-link-alt is-size-7"></i></a></td><td>Flood, Human, Vehicle, House</td><td>196</td><td>29</td><td>56</td><td>281</td></tr>
+          <tr><td><a href="https://universe.roboflow.com/long-nguyen-hoang-9ecmq/flood-4oe1x" target="_blank">Flood Dataset (L. N. Hoang) <i class="fas fa-external-link-alt is-size-7"></i></a></td><td>Flood, Human, Vehicle, House</td><td>1,594</td><td>87</td><td>309</td><td>1,990</td></tr>
+          <tr class="row-best"><td><b>Combined</b></td><td>All four classes</td><td><b>3,866</b></td><td><b>434</b></td><td><b>721</b></td><td><b>5,021</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="is-size-7 has-text-centered">Scripts to download and merge these sources are in the
+      <a href="https://github.com/ZarinMADHIHA/Vision-based-Flood-Assessment-for-SAR/tree/main/data" target="_blank">data/</a> folder of the code repository.</p>
   </div>
 </section>
 
