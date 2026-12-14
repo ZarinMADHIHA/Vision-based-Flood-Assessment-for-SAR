@@ -144,3 +144,17 @@ body {
   padding: 2rem 1.5rem;
   font-size: 0.9rem;
 }
+
+.teaser-videos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  background: #6b6b6b;
+}
+.teaser-caption {
+  font-size: 0.95rem;
+  color: #4a4a4a;
+  text-align: justify;
+}

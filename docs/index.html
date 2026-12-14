@@ -47,11 +47,7 @@
       </div>
 
       <div class="publication-links">
-        <a class="button is-dark is-rounded" href="static/pdf/paper.pdf" target="_blank">
-          <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
-        </a>
-        <!-- TODO: replace href with your arXiv abs link once the paper is on arXiv -->
-        <a class="button is-dark is-rounded" href="#" title="Coming soon">
+        <a class="button is-dark is-rounded" href="https://arxiv.org/pdf/2612.18392" target="_blank">
           <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
         </a>
         <a class="button is-dark is-rounded" href="https://github.com/ZarinMADHIHA/Vision-based-Flood-Assessment-for-SAR" target="_blank">
@@ -68,15 +64,23 @@
 <!-- ===================== TEASER ===================== -->
 <section class="section pt-0">
   <div class="container is-max-desktop">
-    <figure class="figure">
-      <img src="static/images/fig7_scene.jpg" alt="Single RGB input image and its segmented 3D reconstruction">
-      <figcaption>
-        <b>From one drone image to a segmented 3D scene.</b> Left: a single RGB input. Right: the semantically labeled
-        3D reconstruction (<span class="c-flood">flood</span>, <span class="c-house">house</span>,
-        <span class="c-human">human</span>, <span class="c-vehicle">vehicle</span>). From this one frame the pipeline
-        counts 22 humans, 8 houses and 4 vehicles and localizes each of them in 3D.
-      </figcaption>
-    </figure>
+    <div class="columns teaser-videos">
+      <div class="column">
+        <video autoplay muted loop playsinline poster="static/videos/demo_scene_a.jpg">
+          <source src="static/videos/demo_scene_a.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="column">
+        <video autoplay muted loop playsinline poster="static/videos/demo_scene_b.jpg">
+          <source src="static/videos/demo_scene_b.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <p class="teaser-caption">
+      <b>Segmented 3D flood scenes from a single drone image.</b> Each scene is reconstructed from one RGB frame and
+      labeled by class (<span class="c-flood">flood</span>, <span class="c-house">house</span>,
+      <span class="c-human">human</span>, <span class="c-vehicle">vehicle</span>). No LiDAR or depth sensor is used.
+    </p>
   </div>
 </section>
 
@@ -330,7 +334,7 @@
   title   = {Monocular Vision-Based Flood Depth Assessment for Autonomous Aerial
              Search and Rescue: A Unified Segmentation and Depth Estimation Framework},
   author  = {Madhiha, Zarin Anjum and Mazumder, Antar and Islam, Amirul and Alam, Md. Ashraful},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.18392},
   year    = {2026}
 }</code></pre>
     </div>
